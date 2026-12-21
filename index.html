@@ -24,16 +24,17 @@ canvas{display:block;width:100%;height:100%}
 
 <style>
 .hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
-.hero .wrap{width:100%;padding-block:clamp(28px,6vh,64px) 26px;display:grid;grid-template-columns:1.1fr 1fr;gap:20px 48px;align-items:end}
-.hero h1{font-size:clamp(38px,6.4vw,72px)}
-.hero p{margin:0 0 12px;max-width:34em}
+.hero .wrap{width:100%;padding-block:clamp(28px,6vh,64px) 26px;display:grid;gap:18px}
+.hero h1{font-size:clamp(32px,4.4vw,58px);max-width:20em;line-height:1.08}
+.hero h1 span{display:block;color:var(--soft);font-weight:600}
+.hero p{margin:0 0 12px;max-width:44em}
 .mosaic{flex:1;min-height:max(320px,52vh)}
 .hero .cap{padding-block:14px 22px;display:block;columns:3 300px;column-gap:32px}.hero .cap p{margin:0 0 10px;break-inside:avoid}.hero .cap b{color:var(--ink)}
 @media(max-width:760px){.hero .wrap{grid-template-columns:1fr}}
 </style>
 <header class="hero">
   <div class="wrap">
-    <h1>The colors of the Art Institute of Chicago, Quantified</h1>
+    <h1>The colors of the Art Institute of Chicago, <span>Quantified</span></h1>
     <div>
       <p>The Art Institute of Chicago offers <a href="https://www.artic.edu/collection-information/open-access">open access to their artwork</a> for 139,752 works. This project offers ways to view the museum as a whole through its dataset. Is it possible to look at all the artwork at once?</p>
       <p class="note"><a href="#browse">Browse every work</a></p>
