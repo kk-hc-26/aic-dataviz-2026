@@ -64,19 +64,18 @@ canvas{display:block;width:100%;height:100%}
 @media(max-width:900px){
  .story{display:block;padding-inline:0}
  /* Phones: the chart fills the screen and stays put; the text scrolls over it in cards. */
- .fig{height:100vh;height:100svh;padding:14px 12px;z-index:0}
- .steps{position:relative;z-index:1;margin-top:-100vh;margin-top:-100svh;padding-top:75svh;pointer-events:none}
- .step{min-height:0;display:block;pointer-events:auto;width:calc(100% - 32px);max-width:27rem;margin:0 auto 95svh;padding:18px 20px 16px;
+ /* The chart sits in the top 56% of the screen; cards are read in the space below it. */
+ .fig{height:100vh;height:100svh;padding:12px 12px calc(44svh + 6px);z-index:0}
+ .steps{position:relative;z-index:1;margin-top:-100vh;margin-top:-100svh;padding-top:62svh;pointer-events:none}
+ .step{min-height:0;display:block;pointer-events:auto;width:calc(100% - 32px);max-width:27rem;margin:0 auto 70svh;padding:14px 16px 12px;
    background:var(--bg);border:1px solid var(--line);box-shadow:0 2px 10px rgb(0 0 0/.12)}
  .steps>.step:last-child{margin-bottom:60svh}
- .step h2{font-size:21px;line-height:1.2;letter-spacing:-.01em;margin-bottom:8px}
- .step p{font-size:17px;line-height:1.5;margin:0 0 10px;max-width:none}
+ .step h2{font-size:19px;line-height:1.2;letter-spacing:-.01em;margin-bottom:6px}
+ .step p{font-size:16px;line-height:1.45;margin:0 0 8px;max-width:none}
  .step p:last-child{margin-bottom:0}
  .step .note{font-size:13px}
- .hero .wrap{text-align:center;justify-items:center}
  .hero h1{font-size:clamp(30px,8.4vw,40px)}
- .hero p{font-size:17px;margin-inline:auto}
- .hero .cap{text-align:left}
+ .hero p{font-size:17px}
  .hero .cap{font-size:13px}
  .after,.browse,.end{padding-inline:16px}
 }
@@ -378,7 +377,7 @@ function go(jump){
 }
 const steps=[...document.querySelectorAll('.step')];
 function onScroll(){
-  const line=innerHeight*(innerWidth<=900?.7:.55);let s=steps[0];
+  const line=innerHeight*(innerWidth<=900?.9:.55);let s=steps[0];
   for(const e of steps)if(e.getBoundingClientRect().top<line)s=e;
   if(s.dataset.s!=step){step=s.dataset.s;go()}
 }
