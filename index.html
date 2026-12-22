@@ -29,6 +29,7 @@ canvas{display:block;width:100%;height:100%}
 .hero h1 span{display:block;color:var(--soft);font-weight:600;font-style:italic}
 .hero h1 .grad{font-style:normal;background:linear-gradient(90deg,#d62828,#f77f00,#fcbf49,#2a9d8f,#3a6ea5,#7b2cbf);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p{margin:0 0 12px;max-width:44em}
+.hero .byline{font:600 15px var(--sans);color:var(--soft);margin:-6px 0 4px}
 .mosaic{flex:1;min-height:max(320px,52vh)}
 .hero .cap{padding-block:14px 22px;display:block;columns:3 300px;column-gap:32px}.hero .cap p{margin:0 0 10px;break-inside:avoid}.hero .cap b{color:var(--ink)}
 @media(max-width:760px){.hero .wrap{grid-template-columns:1fr}}
@@ -36,6 +37,7 @@ canvas{display:block;width:100%;height:100%}
 <header class="hero">
   <div class="wrap">
     <h1>The <em class="grad">colors</em> of the Art Institute of Chicago, <span>Quantified</span></h1>
+    <p class="byline">By Kay Kim</p>
     <div>
       <p>The Art Institute of Chicago offers <a href="https://www.artic.edu/collection-information/open-access">open access to their artwork</a> for 139,752 works. This project offers ways to view the museum as a whole through its dataset. Is it possible to look at all the artwork at once?</p>
       <p class="note"><a href="#browse">Browse every work</a></p>
@@ -164,6 +166,7 @@ table{border-collapse:collapse;font:15px/1.4 var(--sans);width:100%;max-width:64
 .card:hover .sw{transform:scale(.97)}
 .card b{color:var(--ink);font-size:15px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .card em{font-style:normal;color:var(--hot);font-weight:600}
+@media(max-width:600px){#b-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 10px}.browse .card{font-size:12px}.browse .card b{font-size:13px}.browse .card .sw{margin-bottom:5px}}
 #b-more{display:block;margin:30px auto 0;cursor:pointer;font:600 16px var(--sans);padding-inline:22px}
 #b-empty{font:16px var(--sans);color:var(--soft)}
 #b-dlg{border:0;padding:0;border-radius:10px;width:min(920px,calc(100% - 24px));max-height:calc(100% - 24px);background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgb(0 0 0/.35)}
