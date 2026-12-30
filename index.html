@@ -40,7 +40,6 @@ canvas{display:block;width:100%;height:100%}
     <p class="byline">By <a href="https://datadesignkay.commons.gc.cuny.edu/">Kay Kim</a></p>
     <div>
       <p>Using the Art Institute of Chicago’s <a href="https://www.artic.edu/collection-information/open-access">open access collection</a>, this project examines the museum through its dataset of artwork. What is gained and lost when we look at an art museum through a quantified dataset?</p>
-      <p class="note"><a href="#browse">Browse every work</a></p>
     </div>
   </div>
   <div class="mosaic"><canvas id="mosaic" role="img" aria-label="A mosaic of 139,752 tiny tiles, one for every artwork at the AIC, in each work's recorded color. It runs from the oldest works at top left to the newest at bottom right."></canvas></div>
@@ -71,7 +70,7 @@ canvas{display:block;width:100%;height:100%}
  .steps{position:relative;z-index:1;margin-top:-100vh;margin-top:-100svh;padding-top:62svh;pointer-events:none}
  .step{min-height:0;display:block;pointer-events:auto;width:calc(100% - 32px);max-width:27rem;margin:0 auto 70svh;padding:14px 16px 12px;
    background:var(--bg);border:1px solid var(--line);box-shadow:0 2px 10px rgb(0 0 0/.12)}
- .steps>.step:last-child{margin-bottom:60svh}
+ .steps>.step:last-child{margin-bottom:6svh}
  .step h2{font-size:19px;line-height:1.2;letter-spacing:-.01em;margin-bottom:6px}
  .step p{font-size:16px;line-height:1.45;margin:0 0 8px;max-width:none}
  .step p:last-child{margin-bottom:0}
@@ -123,12 +122,6 @@ canvas{display:block;width:100%;height:100%}
 summary{font:600 16px var(--sans);min-height:44px;display:flex;align-items:center;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 table{border-collapse:collapse;font:15px/1.4 var(--sans);width:100%;max-width:640px}td,th{text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid var(--line)}td:last-child,th:last-child{text-align:right;font-variant-numeric:tabular-nums}
 </style>
-<section class="wrap after">
-  <h2>Your odds of seeing a work depend on the department</h2>
-  <p>In Modern Art, about 4 works in 10 are on view. In Photography and Media, it is 1 in 400.</p>
-  <div class="bars" id="bars" role="table" aria-label="Share of works on view by department"></div>
-  <p class="note">Share of each department’s works marked on view, among works with an on-view status. Departments with fewer than 400 works are left out.</p>
-</section>
 <style>
 .browse{border-top:1px solid var(--line);padding-block:clamp(56px,10vh,110px) 40px}
 .browse h2{font-size:clamp(30px,4vw,48px);margin-bottom:14px}
@@ -181,6 +174,18 @@ table{border-collapse:collapse;font:15px/1.4 var(--sans);width:100%;max-width:64
 #b-close{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:24px/1 var(--sans);cursor:pointer}
 @media(max-width:700px){#b-dbody{grid-template-columns:1fr;padding:20px}#b-dbody .big{min-height:140px}}
 </style>
+<section class="wrap end">
+  <h2>Methods</h2>
+  <ul>
+    <li>Source: the Art Institute of Chicago’s open collection data, <a href="https://api.artic.edu/docs/">api.artic.edu/docs</a>, downloaded in November 2026. All 139,752 records are saved with this page, and every chart and count uses all of them.</li>
+    <li>The browser uses the same 139,752 records. Longer details in a work’s record, such as size, credit line and description, come from the museum’s full data dump downloaded in December 2026. Artwork pictures load from the museum’s image server when you open the browser, and only for the works on screen.</li>
+    <li>18,180 works have no color on file, and 6,584 have no on-view status. Percentages about color leave out the first group.</li>
+    <li>“Nearly gray” means a saturation below 10 out of 100. Moving that line would change the gray and color counts.</li>
+    <li>The representative color is computed from a photograph of the work and can describe a small part of the image.</li>
+  </ul>
+  <p class="note">The charts began as a Tableau workbook: <a href="https://public.tableau.com/app/profile/kay.kim1379/viz/Project3Playground/18_SXL">see the original views on Tableau Public</a>.</p>
+  <details><summary>Show the figures as a table</summary><div id="tables"></div></details>
+</section>
 <section class="wrap browse" id="browse">
   <h2>Browse through the catalog by <em class="grad">color</em></h2>
   <p>Search all <span id="b-total">139,752</span> works by title, artist or date, then narrow by type, department, place, date, color and what is on view. Open any work for its full record.</p>
@@ -210,18 +215,6 @@ table{border-collapse:collapse;font:15px/1.4 var(--sans);width:100%;max-width:64
   <button type="button" id="b-more" hidden>Show more</button>
   <dialog id="b-dlg" aria-labelledby="b-dt"><button type="button" id="b-close" aria-label="Close">×</button><div id="b-dbody"></div></dialog>
 </section>
-<section class="wrap end">
-  <h2>Methods</h2>
-  <ul>
-    <li>Source: the Art Institute of Chicago’s open collection data, <a href="https://api.artic.edu/docs/">api.artic.edu/docs</a>, downloaded in November 2026. All 139,752 records are saved with this page, and every chart and count uses all of them.</li>
-    <li>The browser uses the same 139,752 records. Longer details in a work’s record, such as size, credit line and description, come from the museum’s full data dump downloaded in December 2026. Artwork pictures load from the museum’s image server when you open the browser, and only for the works on screen.</li>
-    <li>18,180 works have no color on file, and 6,584 have no on-view status. Percentages about color leave out the first group.</li>
-    <li>“Nearly gray” means a saturation below 10 out of 100. Moving that line would change the gray and color counts.</li>
-    <li>The representative color is computed from a photograph of the work and can describe a small part of the image.</li>
-  </ul>
-  <p class="note">The charts began as a Tableau workbook: <a href="https://public.tableau.com/app/profile/kay.kim1379/viz/Project3Playground/18_SXL">see the original views on Tableau Public</a>.</p>
-  <details><summary>Show the figures as a table</summary><div id="tables"></div></details>
-</section>
 </main>
 
 <script>
@@ -237,7 +230,6 @@ const SHOWN=[['Paintings',763],['Sculpture',449],['Vessels',310],['Religious and
 // Department, on view, works with a known status
 const DEPT=[['Modern Art',196,471],['Painting and Sculpture of Europe',642,2403],['Applied Arts of Europe',833,5555],['Arts of Greece, Rome, and Byzantium',182,2197],['Contemporary Art',137,1883],['Arts of Africa',97,1683],['Arts of Asia',815,17025],['Arts of the Americas',167,4549],['Architecture and Design',97,6173],['Textiles',66,11736],['Prints and Drawings',224,53815],['Photography and Media',62,24793]];
 const pct=d=>d[1]/d[2]*100, pf=v=>v<1?v.toFixed(2)+'%':v.toFixed(0)+'%';
-$('bars').innerHTML=DEPT.map((d,i)=>`<div class="row${i==0||i==11?' hot':''}" role="row"><div role="rowheader">${d[0]}<small>${fmt(d[1])} of ${fmt(d[2])}</small></div><div class="track" role="cell"><div class="bar" style="width:${Math.max(pct(d)/46*100,.3)}%"></div><span class="v">${pf(pct(d))}</span></div></div>`).join('');
 const tb=(t,r)=>`<table><thead><tr><th>${t}</th><th>Works</th></tr></thead><tbody>${r.map(x=>`<tr><td>${x[0]}</td><td>${fmt(x[1])}</td></tr>`).join('')}</tbody></table><br>`;
 $('tables').innerHTML=tb('Type',TYPE)+tb('Date made',ERA.map((n,i)=>[eraName(i),n]))+tb('Representative color',COLOR)+tb('On view, by type',SHOWN);
 
@@ -333,7 +325,7 @@ function paint(p){
     buf=IMG.data;const[br,bg,bb]=theme.bg;for(let k=0;k<buf.length;k+=4){buf[k]=br;buf[k+1]=bg;buf[k+2]=bb;buf[k+3]=255}
   }
   const dot=c=>{
-    const side=Math.max(1,Math.min(Math.floor(2*Math.max(.5,size*.43*c[6])*qq),Math.round(size*qq)-1)) /* always leave a gap so tiny dots never merge into a solid block */,x0=Math.round(c[0]*qq-side/2),y0=Math.round(c[1]*qq-side/2),al=Math.min(1,c[5]);
+    const side=Math.max(1,Math.min(Math.floor(2*Math.max(.5,size*.43*c[6])*qq),(step=='color'||step=='time')?99:Math.round(size*qq)-1)) /* always leave a gap so tiny dots never merge into a solid block */,x0=Math.round(c[0]*qq-side/2),y0=Math.round(c[1]*qq-side/2),al=Math.min(1,c[5]);
     for(let y=Math.max(0,y0);y<Math.min(BH,y0+side);y++)for(let x=Math.max(0,x0);x<Math.min(BW,x0+side);x++){
       const k=(y*BW+x)*4;buf[k]+=(c[2]-buf[k])*al;buf[k+1]+=(c[3]-buf[k+1])*al;buf[k+2]+=(c[4]-buf[k+2])*al}
   };
@@ -372,13 +364,22 @@ function go(jump){
     cur=seeds.length?want.map((_,i)=>seeds[i%seeds.length].slice()):[];D=want}
   from=!jump&&cur.length?cur.map(c=>c.slice()):null;fromSize=from?size:0;
   L=layout();if(!from)fromSize=L.s;
-  if(jump||calm.matches){from=null;fromSize=L.s;paint(1)}else{t0=performance.now();raf=requestAnimationFrame(tick)}
+  if(jump||calm.matches){from=null;fromSize=L.s;paint(1)}
+  else if(innerWidth<=900&&step!=steps[steps.length-1].dataset.s){lastP=-1;scrub()} // the last card plays on a timer: the chart leaves soon after it // phones: the dots move with your scrolling
+  else{t0=performance.now();raf=requestAnimationFrame(tick)}
 }
 const steps=[...document.querySelectorAll('.step')];
+let lastP=-1;
+function scrub(){ // the morph runs over the 40% of the screen after a card comes up, so it adds no length
+  if(!from||!L||step==steps[steps.length-1].dataset.s)return;const s=steps.find(e=>e.dataset.s==step);if(!s)return;
+  const p=Math.max(0,Math.min(1,(innerHeight*.9-s.getBoundingClientRect().top)/(innerHeight*.4)));
+  if(Math.abs(p-lastP)>.002){lastP=p;paint(p)}
+}
 function onScroll(){
   const line=innerHeight*(innerWidth<=900?.9:.55);let s=steps[0];
   for(const e of steps)if(e.getBoundingClientRect().top<line)s=e;
   if(s.dataset.s!=step){step=s.dataset.s;go()}
+  else if(innerWidth<=900&&!raf)scrub();
 }
 let q=0;addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(()=>{q=0;onScroll()})},{passive:true});
 function resize(){if(!ALL.length)return;[W,H]=fit(cv,cx);go(true)}
